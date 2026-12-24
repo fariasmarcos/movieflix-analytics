@@ -25,7 +25,7 @@ flowchart LR
 | Peça | Papel |
 |---|---|
 | **Nginx** | Única porta aberta (`8080`); encaminha os pedidos à aplicação |
-| **Aplicação** | API REST de filmes e avaliações |
+| **Aplicação** | Tela web e API REST de filmes, avaliações e resultados |
 | **ETL** | Mesma imagem da aplicação, executada uma vez com o perfil `etl` |
 | **Flyway** | Cria e versiona schemas, tabelas e views ([migrações](src/main/resources/db/migration)) |
 | **PostgreSQL** | Guarda o Data Warehouse (`dw`) e o Data Mart (`mart`) |
@@ -40,7 +40,7 @@ Só é preciso ter o Docker. Nenhuma chave ou configuração é necessária.
 docker compose up -d --build
 ```
 
-Acesse <http://localhost:8080/filmes>. Para usar a imagem do Docker Hub em vez de compilar (PowerShell):
+Acesse <http://localhost:8080>: a tela permite cadastrar filmes, dar notas e ver os resultados do Data Mart. Para usar a imagem do Docker Hub em vez de compilar (PowerShell):
 
 ```powershell
 $env:MOVIEFLIX_IMAGE = "fariasmarcos/movieflix:latest"
@@ -59,6 +59,7 @@ docker compose up -d --no-build
 | `GET /filmes/{id}/avaliacoes` | Lista as avaliações de um filme |
 | `POST /filmes/{id}/avaliacoes` | Avalia de 1 a 5: `{"usuarioId":1,"nota":5}`; avaliar de novo troca a nota |
 | `GET /usuarios` · `GET /generos` | Opções para os cadastros |
+| `GET /analytics/...` | Data Mart: `filmes-populares`, `top10-por-genero`, `generos`, `faixas-etarias`, `paises` |
 | `GET /actuator/health` | Saúde da aplicação |
 
 ## Fluxo de dados
@@ -119,10 +120,19 @@ Resultados da carga original ([todas as consultas](sql/consultas.sql)):
 | The Boy and the World | Animação | 48 | 2,69 |
 | The Dark Knight | Crime | 46 | 3,54 |
 
-**Qual gênero tem a melhor avaliação média?** Crime, com 3,72 (406 avaliações), seguido de Drama, com 3,65.
+**Qual gênero tem a melhor avaliação média?** (mínimo de 10 avaliações) Crime, com 3,72 (406 avaliações), seguido de Drama, com 3,65.
 
 **Qual país assiste mais filmes?** Brasil, com 593 avaliações, seguido de Estados Unidos (303) e Portugal (264).
 Não há dados de exibição, então o número de avaliações é usado como aproximação.
+
+## Roteiro de demonstração
+
+1. Mostre a aba **Actions** com o pipeline verde e a imagem no Docker Hub.
+2. Suba tudo com `docker compose up -d --build` e veja o ETL terminar: `docker compose logs etl`.
+3. Abra <http://localhost:8080> (a porta é a do Nginx) e observe o total do país de um usuário em **Países que mais avaliam**.
+4. Cadastre um filme, avalie-o com esse usuário e veja o total do país aumentar.
+5. Execute as consultas SQL acima; a última mostra o histórico de cargas.
+6. Repita a carga com `docker compose run --rm etl`: nada é duplicado e a sua nota continua lá.
 
 ## CI/CD
 
@@ -131,7 +141,7 @@ O [workflow](.github/workflows/ci-cd.yml) roda a cada push na `main` e em pull r
 1. **Testes** JUnit com um PostgreSQL de verdade.
 2. **Build** da imagem Docker.
 3. **ETL** em um banco vazio.
-4. **Smoke test**: a aplicação sobe, responde, cadastra um filme e recebe uma nota.
+4. **Smoke test**: a aplicação sobe, responde, cadastra um filme, recebe uma nota e entrega a tela.
 5. **Data Mart**: confere que todas as views retornam dados.
 6. **Push** para o Docker Hub, com as tags `latest` e o código do commit (só na `main`).
 
