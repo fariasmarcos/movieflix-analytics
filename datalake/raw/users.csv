@@ -1,0 +1,124 @@
+id,nome,data_nascimento,pais
+1,Nelson Almeida,1984-06-28,Estados Unidos
+2,Elisa Cardoso,1980-02-16,Portugal
+3,Rita Gomes,1984-10-14,Japão
+4,Íris Cardoso,2001-01-23,Portugal
+5,Bruno Lima,1952-12-25,Estados Unidos
+6,Sérgio Lima,1997-11-27,França
+7,Diego Almeida,1981-02-02,Estados Unidos
+8,Rita Ramos,1994-06-29,França
+9,Marina Cardoso,1998-10-01,Espanha
+10,Vítor Martins,1976-11-26,Brasil
+11,Gabriela Souza,1966-12-13,Brasil
+12,João Souza,1989-05-26,Estados Unidos
+13,Rita Nunes,1992-11-21,México
+14,Lucas Duarte,1991-05-20,Espanha
+15,Paulo Ramos,2005-06-26,Portugal
+16,Vítor Ferreira,1967-12-01,Brasil
+17,Marina Barbosa,1984-06-28,Espanha
+18,Nelson Martins,1950-02-21,Portugal
+19,Olívia Barbosa,1980-04-07,Argentina
+20,Marina Barbosa,1975-07-31,Brasil
+21,Teresa Duarte,1979-11-18,Japão
+22,Vítor Pereira,1964-07-05,Brasil
+23,Ana Souza,2009-09-27,Brasil
+24,Nelson Teixeira,2005-04-05,México
+25,Íris Cardoso,1966-09-05, JAPÃO 
+26,Paulo Souza,1970-02-06,Portugal
+27,Elisa Duarte,1989-10-24,Brasil
+28,Carla Duarte,1956-04-30,Argentina
+29,Carla Esteves,1976-06-16,França
+30,Ana Ramos,1950-02-18,México
+31,Íris Lima,1971-11-29,Estados Unidos
+32,Bruno Nunes,2003-03-16,Portugal
+33,Gabriela Gomes,1952-04-24,Espanha
+34,Marina Nunes,2002-06-01,Argentina
+35,Marina Teixeira,1982-01-07,Japão
+36,Bruno Martins,1977-10-05,Japão
+37,Bruno Esteves,1950-10-29,Brasil
+38,Gabriela Esteves,2007-12-05,Brasil
+39,Elisa Ramos,1985-03-12,Brasil
+40,Ana Barbosa,1985-03-24,México
+41,Íris Ramos,1976-04-09,Brasil
+42,Elisa Ferreira,1996-10-29,Espanha
+43,Bruno Cardoso,1992-04-24,Japão
+44,Marina Pereira,1988-01-25,Estados Unidos
+45,Íris Barbosa,2009-11-26,Argentina
+46,Nelson Oliveira,1961-02-18,Brasil
+47,João Ferreira,1982-03-07,Portugal
+48,Fábio Gomes,1976-01-27,Brasil
+49,Diego Souza,1951-05-29,Portugal
+50,Rita Esteves,1964-05-24, BRASIL 
+51,Nelson Teixeira,1997-04-21,Estados Unidos
+52,Rita Martins,1982-01-11,Argentina
+53,Fábio Almeida,1976-01-24,Portugal
+54,Karina Ramos,1993-02-20,França
+55,Nelson Nunes,1991-05-22,Argentina
+56,Elisa Gomes,2006-06-06,Estados Unidos
+57,Paulo Gomes,2010-01-29,Brasil
+58,Vítor Gomes,2003-11-19,Estados Unidos
+59,Karina Martins,1954-07-31,Espanha
+60,Rita Martins,1983-10-28,México
+61,Fábio Esteves,1984-04-16,Brasil
+62,João Souza,1995-04-30,Brasil
+63,Sérgio Duarte,1988-02-14,Brasil
+64,Carla Teixeira,1999-10-23,Brasil
+65,Íris Barbosa,1976-11-07,Brasil
+66,Karina Barbosa,1985-12-03,Portugal
+67,Carla Esteves,2000-02-29,Espanha
+68,Bruno Martins,1973-05-27,México
+69,Elisa Esteves,1967-02-23,Brasil
+70,Elisa Ramos,1963-07-12,Brasil
+71,Íris Nunes,2002-01-03,México
+72,Olívia Gomes,1989-12-28,Japão
+73,Olívia Pereira,1994-01-13,Argentina
+74,Lucas Ferreira,1987-03-13,Brasil
+75,Vítor Esteves,1995-04-16, BRASIL 
+76,Karina Nunes,2007-10-20,Portugal
+77,Gabriela Ramos,1988-12-16,Brasil
+78,Teresa Barbosa,1958-04-06,Argentina
+79,Íris Ferreira,1964-02-19,França
+80,João Barbosa,2008-08-11,Brasil
+81,Fábio Cardoso,1988-07-23,México
+82,Sérgio Almeida,1979-01-13,Estados Unidos
+83,Carla Souza,1974-01-10,Brasil
+84,Diego Oliveira,1955-05-03,Brasil
+85,Vítor Barbosa,1978-10-28,França
+86,Rita Pereira,1970-05-02,Japão
+87,Rita Martins,2002-02-25,Estados Unidos
+88,Karina Barbosa,1995-12-23,Portugal
+89,Bruno Almeida,1983-08-22,Argentina
+90,Gabriela Ferreira,1984-08-26,Argentina
+91,Hugo Duarte,1977-10-14,Brasil
+92,João Teixeira,1990-11-01,Estados Unidos
+93,Gabriela Almeida,1978-11-14,Estados Unidos
+94,Rita Ramos,1962-05-16,Portugal
+95,Vítor Ferreira,2010-08-27,Portugal
+96,Carla Oliveira,1988-04-25,Argentina
+97,Gabriela Nunes,1983-04-03,Estados Unidos
+98,Karina Barbosa,1998-06-28,Portugal
+99,Gabriela Esteves,1972-04-29,Brasil
+100,Vítor Oliveira,1966-06-10, ARGENTINA 
+101,Nelson Souza,1974-03-20,Brasil
+102,Sérgio Pereira,1955-02-20,Portugal
+103,Paulo Pereira,2003-07-08,Espanha
+104,Elisa Lima,1991-09-19,Estados Unidos
+105,Lucas Pereira,1990-09-18,França
+106,Bruno Oliveira,2000-01-19,Estados Unidos
+107,Diego Barbosa,1975-11-14,México
+108,Teresa Souza,1984-05-27,Brasil
+109,Hugo Cardoso,2005-12-30,Estados Unidos
+110,Elisa Esteves,1979-03-06,Espanha
+111,Carla Oliveira,1970-05-27,Estados Unidos
+112,Ana Nunes,1967-02-09,Japão
+113,Olívia Ramos,1988-06-14,Estados Unidos
+114,Íris Duarte,1970-06-12,Espanha
+115,Carla Barbosa,1976-07-29,França
+116,Fábio Gomes,1958-12-06,Brasil
+117,Vítor Ramos,1993-11-13,México
+118,Rita Almeida,1966-10-19,Argentina
+119,Carla Martins,2010-09-26,Brasil
+120,Olívia Ramos,2009-09-20,Japão
+121,Usuário Sem País,1990-05-10,
+122,Usuário Do Futuro,2090-01-01,Brasil
+123,Usuário Data Inválida,31/12/1990,Brasil

@@ -1,0 +1,87 @@
+id,imdb_id,title,year,genre,country,director,runtime,imdb_rating
+1,tt0468569,The Dark Knight,2008,"Crime, Thriller","United States, United Kingdom",Christopher Nolan,152 min,9.1
+2,tt1392190,Mad Max: Fury Road,2015,"Action, Adventure, Sci-Fi","Australia, United States",George Miller,120 min,8.1
+3,tt0172495,Gladiator,2000,"Action, Adventure, Drama","United Kingdom, Malta, Morocco, United States",Ridley Scott,155 min,8.5
+4,tt0095016,Die Hard,1988,"Action, Thriller",United States,John McTiernan,132 min,8.2
+5,tt0133093,The Matrix,1999,"Action, Sci-Fi",United States,"Lana Wachowski, Lilly Wachowski",136 min,8.7
+6,tt0103064,Terminator 2: Judgment Day,1991,"Action, Adventure, Sci-Fi","United States, France",James Cameron,137 min,8.6
+7,tt2911666,John Wick,2014,"Action, Crime, Thriller",United States,Chad Stahelski,101 min,7.5
+8,tt0047478,Seven Samurai,1956,"Action, Drama",Japan,Akira Kurosawa,207 min,8.6
+9,tt0190332,"Crouching Tiger, Hidden Dragon",2001,"Action, Adventure, Drama","Taiwan, China, Hong Kong, United States",Ang Lee,120 min,7.8
+10,tt1825683,Black Panther,2018,"Action, Adventure, Sci-Fi",United States,Ryan Coogler,134 min,7.3
+11,tt1745960,Top Gun: Maverick,2022,"Action, Drama",United States,Joseph Kosinski,130 min,8.2
+12,tt8178634,RRR,2022,"Action, Adventure, Drama",India,S.S. Rajamouli,187 min,7.8
+13,tt0266697,Kill Bill: Vol. 1,2003,"Action, Crime, Thriller",United States,Quentin Tarantino,111 min,8.2
+14,tt0245429,Spirited Away,2003,"Animation, Adventure, Family","Japan, United States",Hayao Miyazaki,124 min,8.6
+15,tt0114709,Toy Story,1995,"Animation, Adventure, Comedy",United States,John Lasseter,81 min,8.3
+16,tt0110357,The Lion King,1994,"Animation, Adventure, Drama",United States,"Roger Allers, Rob Minkoff",88 min,8.5
+17,tt0266543,Finding Nemo,2003,"Animation, Adventure, Comedy","United States, Japan","Andrew Stanton, Lee Unkrich",100 min,8.2
+18,tt0910970,WALL·E,2008,"Animation, Adventure, Family","United States, Japan",Andrew Stanton,98 min,8.4
+19,tt1049413,Up,2009,"Animation, Adventure, Comedy","United States, Japan","Pete Docter, Bob Peterson",96 min,8.3
+20,tt2380307,Coco,2017,"Animation, Adventure, Drama","United States, Mexico, Japan","Adrian Molina, Lee Unkrich",105 min,8.4
+21,tt0126029,Shrek,2001,"Animation, Adventure, Comedy",United States,"Andrew Adamson, Vicky Jenson",90 min,7.9
+22,tt0119698,Princess Mononoke,1997,"Animation, Adventure, Fantasy",Japan,Hayao Miyazaki,133 min,8.3
+23,tt0096283,My Neighbor Totoro,1990,"Animation, Adventure, Comedy",Japan,Hayao Miyazaki,86 min,8.1
+24,tt0382932,Ratatouille,2007,"Animation, Adventure, Comedy","United States, France, Japan","Brad Bird, Jan Pinkava",111 min,8.1
+25,tt4633694,Spider-Man: Into the Spider-Verse,2018,"Animation, Action, Adventure",United States,"Bob Persichetti, Peter Ramsey, Rodney Rothman",117 min,8.4
+26,tt2096673,Inside Out,2015,"Animation, Adventure, Comedy","United States, Japan","Ronnie Del Carmen, Pete Docter",95 min,8.1
+27,tt0808417,Persepolis,2008,"Animation, Biography, Drama","France, United States","Vincent Paronnaud, Marjane Satrapi",96 min,8.0
+28,tt3183630,The Boy and the World,2014,"Animation, Adventure, Family",Brazil,Alê Abreu,80 min,7.5
+29,tt2278388,The Grand Budapest Hotel,2014,"Comedy, Drama","United States, Germany",Wes Anderson,99 min,8.1
+30,tt0107048,Groundhog Day,1993,"Comedy, Drama, Fantasy",United States,Harold Ramis,101 min,8.0
+31,tt0053291,Some Like It Hot,1959,"Comedy, Music, Romance",United States,Billy Wilder,121 min,8.2
+32,tt0118715,The Big Lebowski,1998,"Comedy, Crime","United Kingdom, United States","Joel Coen, Ethan Coen",117 min,8.1
+33,tt0829482,Superbad,2007,Comedy,United States,Greg Mottola,113 min,7.6
+34,tt0449059,Little Miss Sunshine,2006,"Comedy, Drama",United States,"Jonathan Dayton, Valerie Faris",101 min,7.8
+35,tt0377092,Mean Girls,2004,Comedy,"United States, Canada",Mark Waters,97 min,7.1
+36,tt0118799,Life Is Beautiful,1997,"Comedy, Drama, Romance",Italy,Roberto Benigni,116 min,8.6
+37,tt1675434,The Intouchables,2011,"Comedy, Drama",France,"Olivier Nakache, Éric Toledano",112 min,8.5
+38,tt1478338,Bridesmaids,2011,Comedy,"United States, Japan",Paul Feig,125 min,6.8
+39,tt1119646,The Hangover,2009,Comedy,"United States, Germany",Todd Phillips,100 min,7.7
+40,tt0091042,Ferris Bueller's Day Off,1986,Comedy,United States,John Hughes,103 min,7.8
+41,tt0080339,Airplane!,1980,Comedy,United States,"Jim Abrahams, David Zucker, Jerry Zucker",88 min,7.7
+42,tt0211915,Amélie,2002,"Comedy, Romance","France, Germany",Jean-Pierre Jeunet,122 min,8.2
+43,tt3011894,Wild Tales,2014,"Comedy, Drama, Thriller","Argentina, Spain, France, United Kingdom",Damián Szifron,122 min,8.1
+44,tt0068646,The Godfather,1972,"Crime, Drama",United States,Francis Ford Coppola,175 min,9.2
+45,tt0110912,Pulp Fiction,1994,"Crime, Drama",United States,Quentin Tarantino,154 min,8.8
+46,tt0317248,City of God,2004,"Crime, Drama",Brazil,"Kátia Lund, Fernando Meirelles",130 min,8.6
+47,tt0114369,Seven,1995,"Crime, Drama, Mystery",United States,David Fincher,127 min,8.6
+48,tt0102926,The Silence of the Lambs,1991,"Crime, Drama, Horror",United States,Jonathan Demme,118 min,8.6
+49,tt0114814,The Usual Suspects,1995,"Crime, Drama, Mystery","United States, Germany",Bryan Singer,106 min,8.5
+50,tt0353969,Memories of Murder,2003,"Crime, Drama, Mystery",South Korea,Bong Joon Ho,131 min,8.1
+51,tt0105236,Reservoir Dogs,1992,"Crime, Thriller",United States,Quentin Tarantino,99 min,8.2
+52,tt7286456,Joker,2019,Drama,"United States, Canada, Australia",Todd Phillips,122 min,8.3
+53,tt0050083,12 Angry Men,1957,"Crime, Drama",United States,Sidney Lumet,96 min,9.0
+54,tt0116282,Fargo,1996,"Crime, Drama, Thriller","United Kingdom, United States","Joel Coen, Ethan Coen",98 min,8.1
+55,tt0075314,Taxi Driver,1976,"Crime, Drama",United States,Martin Scorsese,114 min,8.2
+56,tt0477348,No Country for Old Men,2007,"Crime, Drama, Thriller",United States,"Ethan Coen, Joel Coen",122 min,8.2
+57,tt0086250,Scarface,1983,"Crime, Drama",United States,Brian De Palma,170 min,8.3
+58,tt0140888,Central Station,1998,Drama,"Brazil, France, United States",Walter Salles,110 min,8.0
+59,tt0111161,The Shawshank Redemption,1994,Drama,United States,Frank Darabont,142 min,9.3
+60,tt6751668,Parasite,2019,"Drama, Thriller",South Korea,Bong Joon Ho,132 min,8.5
+61,tt2582802,Whiplash,2014,"Drama, Music",United States,Damien Chazelle,106 min,8.5
+62,tt0137523,Fight Club,1999,"Crime, Drama, Thriller","United States, Germany",David Fincher,139 min,8.8
+63,tt4975722,Moonlight,2016,Drama,United States,Barry Jenkins,111 min,7.4
+64,tt1305806,The Secret in Their Eyes,2010,"Drama, Mystery, Romance","Argentina, Spain",Juan José Campanella,129 min,8.2
+65,tt6155172,Roma,2018,Drama,"Mexico, United States",Alfonso Cuarón,135 min,7.6
+66,tt0118694,In the Mood for Love,2001,"Drama, Romance","Hong Kong, France",Wong Kar-Wai,98 min,8.0
+67,tt0119217,Good Will Hunting,1998,"Drama, Romance",United States,Gus Van Sant,126 min,8.4
+68,tt2762506,Bacurau,2020,"Action, Adventure, Drama","Brazil, France","Juliano Dornelles, Kleber Mendonça Filho",131 min,7.3
+69,tt0095765,Cinema Paradiso,1990,"Drama, Romance","Italy, France",Giuseppe Tornatore,174 min,8.5
+70,tt1798709,Her,2014,"Drama, Romance, Sci-Fi",United States,Spike Jonze,126 min,7.9
+71,tt0120338,Titanic,1997,"Drama, Romance","United States, Mexico",James Cameron,194 min,8.0
+72,tt0034583,Casablanca,1943,"Drama, Romance, War",United States,Michael Curtiz,102 min,8.5
+73,tt0081505,The Shining,1980,"Drama, Horror","United Kingdom, United States",Stanley Kubrick,146 min,8.4
+74,tt5052448,Get Out,2017,"Horror, Mystery, Thriller","United States, Japan",Jordan Peele,104 min,7.8
+75,tt0070047,The Exorcist,1973,Horror,"United States, Iraq",William Friedkin,122 min,8.1
+76,tt0077651,Halloween,1978,"Horror, Thriller",United States,John Carpenter,91 min,7.7
+77,tt1457767,The Conjuring,2013,"Horror, Mystery, Thriller",United States,James Wan,112 min,7.5
+78,tt0087800,A Nightmare on Elm Street,1984,Horror,United States,Wes Craven,91 min,7.4
+79,tt3235888,It Follows,2015,"Horror, Mystery, Thriller",United States,David Robert Mitchell,100 min,6.8
+80,tt0084787,The Thing,1982,"Horror, Mystery, Sci-Fi",United States,John Carpenter,109 min,8.2
+81,tt0117571,Scream,1996,"Horror, Mystery",United States,Wes Craven,111 min,7.4
+82,tt0298130,The Ring,2002,"Horror, Mystery",United States,Gore Verbinski,115 min,7.1
+83,tt1038988,REC,2007,"Horror, Mystery, Thriller",Spain,"Jaume Balagueró, Paco Plaza",78 min,7.4
+84,tt0185937,The Blair Witch Project,1999,"Horror, Mystery",United States,"Daniel Myrick, Eduardo Sánchez",81 min,6.5
+85,tt0084516,Poltergeist,1982,"Horror, Thriller",United States,Tobe Hooper,114 min,7.3
+86,tt0072271,The Texas Chain Saw Massacre,1974,Horror,United States,Tobe Hooper,83 min,7.4
