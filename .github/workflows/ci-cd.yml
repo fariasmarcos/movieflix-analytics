@@ -67,6 +67,15 @@ jobs:
             -H "Content-Type: application/json" -d "{\"usuarioId\":1,\"nota\":5}" | jq -e ".nota == 5"
           curl -sf localhost:8080/filmes | jq -e "length > 80"
 
+      - name: Data Mart - as views retornam dados?
+        run: |
+          for view in desempenho_filmes top10_filmes_por_genero nota_media_por_faixa_etaria avaliacoes_por_pais desempenho_generos; do
+            linhas=$(docker exec ${{ job.services.postgres.id }} psql -U movieflix -tAc "SELECT count(*) FROM mart.$view")
+            echo "mart.$view: $linhas linhas"
+            [ "$linhas" -gt 0 ]
+          done
+          docker exec -i ${{ job.services.postgres.id }} psql -U movieflix -v ON_ERROR_STOP=1 < sql/consultas.sql
+
       - name: Logs da aplicação
         if: failure()
         run: docker logs app || true
