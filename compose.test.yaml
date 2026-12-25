@@ -1,0 +1,34 @@
+# Roda os testes sem instalar Java nem Maven, com um PostgreSQL descartável:
+#   docker compose -f compose.test.yaml run --rm testes
+#   docker compose -f compose.test.yaml down
+name: movieflix-testes
+
+services:
+  db:
+    image: postgres:16.16-alpine
+    environment:
+      POSTGRES_DB: movieflix_test
+      POSTGRES_USER: movieflix
+      POSTGRES_PASSWORD: movieflix
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U movieflix -d movieflix_test"]
+      interval: 2s
+      retries: 30
+
+  testes:
+    image: maven:3.9.16-eclipse-temurin-21-noble
+    working_dir: /projeto
+    command: mvn -B -ntp verify
+    environment:
+      TEST_DB_URL: jdbc:postgresql://db:5432/movieflix_test
+    volumes:
+      - .:/projeto
+      - m2:/root/.m2
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  m2:
