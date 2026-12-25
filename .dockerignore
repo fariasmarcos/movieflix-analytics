@@ -1,0 +1,5 @@
+# Só entra no contexto de build o que o Dockerfile usa (o .env nunca entra).
+*
+!pom.xml
+!src
+src/test
