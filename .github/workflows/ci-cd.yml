@@ -47,7 +47,12 @@ jobs:
       - name: Banco vazio para o smoke test
         run: docker exec ${{ job.services.postgres.id }} createdb -U movieflix movieflix
 
-      - name: Smoke test - a aplicação sobe e responde?
+      - name: ETL - carrega o Data Lake no banco vazio
+        run: |
+          docker run --rm --network host -e SPRING_PROFILES_ACTIVE=etl \
+            -v "$PWD/datalake:/app/datalake:ro" "$IMAGEM_LOCAL"
+
+      - name: Smoke test - a aplicação sobe, cadastra e avalia?
         run: |
           docker run -d --network host --name app "$IMAGEM_LOCAL"
           for i in $(seq 1 30); do
@@ -55,10 +60,12 @@ jobs:
             sleep 2
           done
           curl -sf localhost:8080/actuator/health
-          curl -sf --show-error -X POST localhost:8080/filmes \
-            -H 'Content-Type: application/json' \
-            -d '{"titulo":"Central do Brasil","genero":"Drama","ano":1998}'
-          curl -sf localhost:8080/filmes | grep 'Central do Brasil'
+          id=$(curl -sf --show-error -X POST localhost:8080/filmes \
+            -H "Content-Type: application/json" \
+            -d "{\"titulo\":\"Filme do smoke test\",\"genero\":\"Drama\",\"ano\":1998}" | jq -e .id)
+          curl -sf --show-error -X POST "localhost:8080/filmes/$id/avaliacoes" \
+            -H "Content-Type: application/json" -d "{\"usuarioId\":1,\"nota\":5}" | jq -e ".nota == 5"
+          curl -sf localhost:8080/filmes | jq -e "length > 80"
 
       - name: Logs da aplicação
         if: failure()

@@ -14,6 +14,21 @@ services:
       interval: 5s
       retries: 20
 
+  # Roda uma vez: o Spring aplica as migrações do Flyway, carrega os CSVs e termina.
+  etl:
+    image: ${MOVIEFLIX_IMAGE:-movieflix:local}
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: etl
+      DB_URL: jdbc:postgresql://db:5432/movieflix
+      DB_USER: movieflix
+      DB_PASSWORD: movieflix
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./datalake:/app/datalake:ro
+
   app:
     image: ${MOVIEFLIX_IMAGE:-movieflix:local}
     build: .
@@ -22,8 +37,8 @@ services:
       DB_USER: movieflix
       DB_PASSWORD: movieflix
     depends_on:
-      db:
-        condition: service_healthy
+      etl:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /actuator/health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
       interval: 5s
