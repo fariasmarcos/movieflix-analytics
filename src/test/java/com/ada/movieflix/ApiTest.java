@@ -38,6 +38,21 @@ class ApiTest {
     }
 
     @Test
+    void telaEDadosDoDataMartRespondem() throws Exception {
+        enviar("/filmes/1/avaliacoes", "{\"usuarioId\":1,\"nota\":4}").andExpect(status().isCreated());
+        mvc.perform(get("/index.html")).andExpect(status().isOk());
+        for (String caminho : new String[]{"filmes-populares", "faixas-etarias", "paises"}) {
+            mvc.perform(get("/analytics/" + caminho)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].total_avaliacoes").value(1))
+                    .andExpect(jsonPath("$[0].nota_media").value(4.0));
+        }
+        // Com uma só avaliação, nem o filme nem o gênero entram nos rankings.
+        for (String caminho : new String[]{"top10-por-genero", "generos"}) {
+            mvc.perform(get("/analytics/" + caminho)).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
+        }
+    }
+
+    @Test
     void saudeRespondeUp() throws Exception {
         mvc.perform(get("/actuator/health")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
     }
