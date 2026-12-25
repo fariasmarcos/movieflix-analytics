@@ -1,0 +1,81 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  IMAGEM_LOCAL: movieflix:${{ github.sha }}
+
+jobs:
+  build-test-push:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16.16-alpine
+        env:
+          POSTGRES_DB: movieflix_test
+          POSTGRES_USER: movieflix
+          POSTGRES_PASSWORD: movieflix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U movieflix -d movieflix_test"
+          --health-interval 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Testes (JUnit + PostgreSQL)
+        run: mvn -B -ntp verify
+
+      - name: Build da imagem
+        run: docker build -t "$IMAGEM_LOCAL" .
+
+      - name: Banco vazio para o smoke test
+        run: docker exec ${{ job.services.postgres.id }} createdb -U movieflix movieflix
+
+      - name: Smoke test - a aplicação sobe e responde?
+        run: |
+          docker run -d --network host --name app "$IMAGEM_LOCAL"
+          for i in $(seq 1 30); do
+            curl -sf localhost:8080/actuator/health && break
+            sleep 2
+          done
+          curl -sf localhost:8080/actuator/health
+          curl -sf --show-error -X POST localhost:8080/filmes \
+            -H 'Content-Type: application/json' \
+            -d '{"titulo":"Central do Brasil","genero":"Drama","ano":1998}'
+          curl -sf localhost:8080/filmes | grep 'Central do Brasil'
+
+      - name: Logs da aplicação
+        if: failure()
+        run: docker logs app || true
+
+      - name: Login no Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          IMAGEM: ${{ secrets.DOCKERHUB_USER }}/movieflix
+        run: |
+          docker tag "$IMAGEM_LOCAL" "$IMAGEM:${{ github.sha }}"
+          docker tag "$IMAGEM_LOCAL" "$IMAGEM:latest"
+          docker push --all-tags "$IMAGEM"
