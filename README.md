@@ -125,6 +125,31 @@ Resultados da carga original ([todas as consultas](sql/consultas.sql)):
 **Qual país assiste mais filmes?** Brasil, com 593 avaliações, seguido de Estados Unidos (303) e Portugal (264).
 Não há dados de exibição, então o número de avaliações é usado como aproximação.
 
+## Demonstração
+
+Capturas reais de 25/12/2026. Os números diferem um pouco dos resultados da carga original acima,
+porque o banco já tinha um filme e notas registrados pela aplicação.
+
+**Pipeline verde no GitHub Actions**
+
+![Execução do pipeline ci-cd concluída com sucesso no GitHub Actions](docs/prints/01-actions.png)
+
+**Imagem publicada no Docker Hub**
+
+![Página da imagem fariasmarcos/movieflix no Docker Hub, com as tags latest e do commit](docs/prints/02-dockerhub.png)
+
+**Aplicação acessada pelo Nginx**
+
+![Tela do MovieFlix com os formulários de avaliação e cadastro e a lista de filmes](docs/prints/03-aplicacao.png)
+
+**Resultados do Data Mart**
+
+![Filmes mais populares, médias por gênero e idade, avaliações por país e top 10 por gênero](docs/prints/04-data-mart.png)
+
+**Consultas analíticas no PostgreSQL**
+
+![Saída do psql ao executar sql/consultas.sql](docs/prints/05-consultas.png)
+
 ## Roteiro de demonstração
 
 1. Mostre a aba **Actions** com o pipeline verde e a imagem no Docker Hub.
