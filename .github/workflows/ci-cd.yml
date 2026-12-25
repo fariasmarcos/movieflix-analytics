@@ -66,6 +66,8 @@ jobs:
           curl -sf --show-error -X POST "localhost:8080/filmes/$id/avaliacoes" \
             -H "Content-Type: application/json" -d "{\"usuarioId\":1,\"nota\":5}" | jq -e ".nota == 5"
           curl -sf localhost:8080/filmes | jq -e "length > 80"
+          curl -sf localhost:8080/ | grep -q "MovieFlix Analytics"
+          curl -sf localhost:8080/analytics/paises | jq -e "length > 0"
 
       - name: Data Mart - as views retornam dados?
         run: |

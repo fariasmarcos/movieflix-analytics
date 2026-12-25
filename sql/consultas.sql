@@ -7,9 +7,10 @@ FROM mart.desempenho_filmes
 ORDER BY total_avaliacoes DESC, nota_media DESC NULLS LAST, titulo
 LIMIT 5;
 
-\echo '2. Qual genero tem a melhor avaliacao media?'
+\echo '2. Qual genero tem a melhor avaliacao media? (minimo de 10 avaliacoes)'
 SELECT genero, nota_media, total_avaliacoes
 FROM mart.desempenho_generos
+WHERE total_avaliacoes >= 10
 ORDER BY nota_media DESC, total_avaliacoes DESC;
 
 \echo '3. Qual pais assiste mais filmes? (avaliacoes como aproximacao)'

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieFlix Analytics</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#f5f5f5, #101010);
+  --painel: light-dark(#ffffff, #191919);
+  --texto: light-dark(#191919, #efefef);
+  --texto-2: light-dark(#666666, #9c9c9c);
+  --linha: light-dark(#dedede, #383838);
+  --barra: light-dark(#257de0, #338ced);
+  --botao: light-dark(#1b64be, #1b64be);
+  --erro: light-dark(#b42324, #f08a8b);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { margin: 0; font-size: 1.7rem; }
+h2 { margin: 36px 0 12px; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1rem; }
+p { margin: 0; }
+.nota-rodape, .sub { color: var(--texto-2); font-size: .875rem; }
+.grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 18px; min-width: 0; }
+form { display: grid; gap: 12px; margin-top: 12px; }
+label, legend { font-size: .875rem; color: var(--texto-2); padding: 0; }
+input, select, button { font: inherit; color: inherit; }
+input:not([type=radio]), select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; background: var(--painel);
+  border: 1px solid var(--texto-2); border-radius: 6px; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+fieldset { border: 0; margin: 0; padding: 0; }
+.notas { display: flex; gap: 18px; margin-top: 4px; }
+.notas label { color: var(--texto); font-size: 1rem; padding: 4px 0; }
+button { justify-self: start; padding: 9px 18px; border: 0; border-radius: 6px; background: var(--botao); color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 2px solid var(--barra); outline-offset: 2px; }
+.aviso { min-height: 1.5em; font-size: .9rem; }
+.aviso.erro { color: var(--erro); }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; }
+th { text-align: left; font-weight: 500; color: var(--texto-2); font-size: .8rem; }
+th, td { padding: 5px 8px 5px 0; vertical-align: middle; }
+.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; white-space: nowrap; }
+.lista td, .lista th { border-bottom: 1px solid var(--linha); }
+.rolagem { max-height: 420px; overflow: auto; }
+.rolagem th { position: sticky; top: 0; background: var(--painel); }
+.rotulo { width: 38%; }
+.medida { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.trilho { flex: 1; }
+.barra { height: 16px; min-width: 2px; background: var(--barra); border-radius: 0 4px 4px 0; }
+.barras tr:hover .barra { opacity: .8; }
+.valor { width: 3em; text-align: right; }
+footer { padding: 32px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MovieFlix Analytics</h1>
+  <p class="sub">Cadastre filmes, dê notas e veja o efeito nos resultados.</p>
+</header>
+<main>
+  <div class="grade" style="margin-top:24px">
+    <section class="painel">
+      <h3>Avaliar um filme</h3>
+      <form id="form-avaliar">
+        <label>Filme <select name="filmeId" required></select></label>
+        <label>Usuário <select name="usuarioId" required></select></label>
+        <fieldset><legend>Nota</legend><div class="notas" id="notas"></div></fieldset>
+        <button>Salvar nota</button>
+        <p class="aviso" role="status"></p>
+      </form>
+    </section>
+    <section class="painel">
+      <h3>Cadastrar um filme</h3>
+      <form id="form-filme">
+        <label>Título <input name="titulo" required maxlength="200"></label>
+        <div class="dupla">
+          <label>Gênero <select name="genero" required></select></label>
+          <label>Ano <input name="ano" type="number" required min="1888" max="2100"></label>
+        </div>
+        <div class="dupla">
+          <label>País (opcional) <input name="pais" maxlength="80"></label>
+          <label>Direção (opcional) <input name="diretor" maxlength="200"></label>
+        </div>
+        <button>Cadastrar filme</button>
+        <p class="aviso" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <h2>Resultados</h2>
+  <p class="aviso erro" id="erro-geral" role="alert"></p>
+  <div class="grade">
+    <section class="painel"><h3>5 filmes mais populares</h3><p class="sub">Número de avaliações</p><div id="populares"></div></section>
+    <section class="painel"><h3>Gêneros mais bem avaliados</h3><p class="sub">Nota média, de 1 a 5, com 10 avaliações ou mais</p><div id="generos"></div></section>
+    <section class="painel"><h3>Países que mais avaliam</h3><p class="sub">Número de avaliações, pelo país do usuário</p><div id="paises"></div></section>
+    <section class="painel"><h3>Nota média por faixa etária</h3><p class="sub">De 1 a 5, pela idade atual do usuário</p><div id="faixas"></div></section>
+    <section class="painel">
+      <h3>Top 10 por gênero</h3><p class="sub">Filmes com 10 avaliações ou mais</p>
+      <label>Gênero <select id="filtro-genero"></select></label><div id="top10"></div>
+    </section>
+    <section class="painel">
+      <h3>Todos os filmes</h3><p class="sub" id="total-filmes"></p>
+      <label>Buscar por título <input id="busca" type="search"></label><div id="filmes" class="rolagem" tabindex="0" aria-label="Lista de filmes"></div>
+    </section>
+  </div>
+</main>
+<footer class="nota-rodape">Usuários e avaliações da carga inicial são fictícios. Dados dos filmes: OMDb API (CC BY-NC 4.0).</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const media = n => n == null ? "–" : Number(n).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const inteiro = n => Number(n).toLocaleString("pt-BR");
+let filmes = [], top10 = [];
+
+// Os textos entram sempre por textContent: um título com HTML é exibido, nunca executado.
+function no(tag, classe, ...filhos) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  e.append(...filhos);
+  return e;
+}
+
+async function api(caminho, corpo) {
+  const r = await fetch(caminho, corpo && {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  const dados = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(dados.detail || "O servidor não respondeu como esperado. Tente de novo.");
+  return dados;
+}
+
+function opcoes(select, itens) {
+  const atual = select.value;
+  select.replaceChildren(...itens.map(([valor, texto]) => new Option(texto, valor)));
+  if (itens.some(([valor]) => String(valor) === atual)) select.value = atual;
+}
+
+function tabela(alvo, classe, colunas, linhas, vazio) {
+  if (!linhas.length) { $(alvo).replaceChildren(no("p", "sub", vazio)); return; }
+  const cabecalho = no("tr", "", ...colunas.map(([titulo, c]) => { const th = no("th", c, titulo); th.scope = "col"; return th; }));
+  $(alvo).replaceChildren(no("table", classe, no("thead", "", cabecalho), no("tbody", "", ...linhas)));
+}
+
+function barras(alvo, linhas, rotulo, medida, maximo, formato, coluna) {
+  tabela(alvo, "barras", [[coluna, "rotulo"], ["Resultado", ""]], linhas.map(l => {
+    const barra = no("div", "barra");
+    barra.style.width = 100 * l[medida] / maximo + "%";
+    const tr = no("tr", "", no("td", "rotulo", l[rotulo]),
+      no("td", "", no("div", "medida", no("div", "trilho", barra), no("span", "valor", formato(l[medida])))));
+    tr.title = `${l[rotulo]}: média ${media(l.nota_media)} em ${inteiro(l.total_avaliacoes)} avaliações`;
+    return tr;
+  }), "Ainda não há avaliações.");
+}
+
+function mostrarTop10() {
+  tabela("#top10", "lista", [["Posição", ""], ["Filme", ""], ["Média", "num"], ["Avaliações", "num"]],
+    top10.filter(f => f.genero === $("#filtro-genero").value).map(f => no("tr", "", no("td", "", f.posicao),
+      no("td", "", `${f.titulo} (${f.ano})`), no("td", "num", media(f.nota_media)), no("td", "num", inteiro(f.total_avaliacoes)))),
+    "Nenhum filme com 10 avaliações ou mais.");
+}
+
+function mostrarFilmes() {
+  const busca = $("#busca").value.trim().toLowerCase();
+  const achados = filmes.filter(f => f.titulo.toLowerCase().includes(busca));
+  $("#total-filmes").textContent = `${inteiro(achados.length)} de ${inteiro(filmes.length)} filmes`;
+  tabela("#filmes", "lista", [["Filme", ""], ["Gênero", ""], ["Média", "num"], ["Avaliações", "num"]],
+    achados.map(f => no("tr", "", no("td", "", `${f.titulo} (${f.ano})`), no("td", "", f.genero),
+      no("td", "num", media(f.notaMedia)), no("td", "num", inteiro(f.totalAvaliacoes)))), "Nenhum filme encontrado.");
+}
+
+async function atualizar() {
+  const [lista, populares, generos, paises, faixas, top] = await Promise.all(["/filmes", "/analytics/filmes-populares",
+    "/analytics/generos", "/analytics/paises", "/analytics/faixas-etarias", "/analytics/top10-por-genero"].map(c => api(c)));
+  filmes = lista; top10 = top;
+  opcoes($("#form-avaliar").filmeId, filmes.map(f => [f.id, `${f.titulo} (${f.ano})`]));
+  opcoes($("#filtro-genero"), [...new Set(top10.map(f => f.genero))].map(g => [g, g]));
+  const maior = l => Math.max(1, ...l.map(x => x.total_avaliacoes));
+  barras("#populares", populares, "titulo", "total_avaliacoes", maior(populares), inteiro, "Filme");
+  barras("#generos", generos, "genero", "nota_media", 5, media, "Gênero");
+  barras("#paises", paises, "pais", "total_avaliacoes", maior(paises), inteiro, "País");
+  barras("#faixas", faixas, "faixa_etaria", "nota_media", 5, media, "Idade");
+  mostrarTop10(); mostrarFilmes();
+}
+
+function aoEnviar(seletor, acao) {
+  $(seletor).addEventListener("submit", async evento => {
+    evento.preventDefault();
+    const form = evento.target, aviso = form.querySelector(".aviso"), botao = form.querySelector("button");
+    botao.disabled = true; aviso.className = "aviso"; aviso.textContent = "Salvando…";
+    try {
+      aviso.textContent = await acao(form, Object.fromEntries(new FormData(form)));
+      await atualizar();
+    } catch (e) {
+      aviso.className = "aviso erro"; aviso.textContent = e.message;
+    } finally { botao.disabled = false; }
+  });
+}
+
+aoEnviar("#form-avaliar", async (form, d) => {
+  await api(`/filmes/${d.filmeId}/avaliacoes`, {usuarioId: +d.usuarioId, nota: +d.nota});
+  return `Nota ${d.nota} salva para ${form.filmeId.selectedOptions[0].text}.`;
+});
+aoEnviar("#form-filme", async (form, d) => {
+  const f = await api("/filmes", {...d, ano: +d.ano});
+  form.reset();
+  return `${f.titulo} foi cadastrado e já pode ser avaliado.`;
+});
+$("#filtro-genero").addEventListener("change", mostrarTop10);
+$("#busca").addEventListener("input", mostrarFilmes);
+$("#notas").append(...[1, 2, 3, 4, 5].map(n => {
+  const i = no("input"); i.type = "radio"; i.name = "nota"; i.value = n; i.required = true;
+  return no("label", "", i, " " + n);
+}));
+
+(async () => {
+  try {
+    const [usuarios, generos] = await Promise.all([api("/usuarios"), api("/generos")]);
+    opcoes($("#form-avaliar").usuarioId, usuarios.map(u => [u.id, `${u.id} · ${u.nome} (${u.pais})`]));
+    opcoes($("#form-filme").genero, generos.map(g => [g, g]));
+    await atualizar();
+  } catch (e) { $("#erro-geral").textContent = "Não foi possível carregar os dados. " + e.message; }
+})();
+</script>
+</body>
+</html>
